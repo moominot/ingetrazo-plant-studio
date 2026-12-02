@@ -14,7 +14,7 @@ Install: copy the ``plant_studio`` folder into IngeTrazo's plugins folder
 """
 from __future__ import annotations
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 
 def _language() -> str:
