@@ -1,0 +1,40 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Orange tree",
+  "names": {
+    "ca": "Taronger",
+    "es": "Naranjo"
+  },
+  "values": {
+    "plant.mode": 3,
+    "shape.seed": 6,
+    "shape.radius": 2.0,
+    "shape.height": 4.2,
+    "tree.trunk": 1.0,
+    "tree.trunk_radius": 0.1,
+    "tree.branches": 6,
+    "leaves.length": 0.165,
+    "leaves.width": 0.5,
+    "leaves.colour": [
+      0.15,
+      0.36,
+      0.17
+    ],
+    "flowers.count": 36,
+    "flowers.size": 0.08,
+    "flowers.colour": [
+      0.95,
+      0.55,
+      0.1
+    ],
+    "flowers.group": 1,
+    "stems.colour": [
+      0.4,
+      0.32,
+      0.22
+    ],
+    "budget.triangles": 6800,
+    "tree.spread": 55
+  }
+}

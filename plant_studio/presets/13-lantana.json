@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Lantana",
+  "names": {
+    "ca": "Lantana",
+    "es": "Lantana"
+  },
+  "values": {
+    "shape.radius": 0.7,
+    "shape.height": 0.7,
+    "shape.seed": 10,
+    "leaves.length": 0.11,
+    "leaves.width": 0.91,
+    "leaves.colour": [
+      0.2,
+      0.4,
+      0.18
+    ],
+    "stems.count": 20,
+    "flowers.count": 45,
+    "flowers.size": 0.035,
+    "flowers.colour": [
+      0.97,
+      0.6,
+      0.15
+    ],
+    "flowers.group": 5,
+    "budget.triangles": 4000,
+    "stems.thickness": 0.7
+  }
+}

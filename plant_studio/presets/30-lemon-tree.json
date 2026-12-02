@@ -1,0 +1,40 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Lemon tree",
+  "names": {
+    "ca": "Llimonera",
+    "es": "Limonero"
+  },
+  "values": {
+    "plant.mode": 3,
+    "shape.seed": 4,
+    "shape.radius": 1.8,
+    "shape.height": 3.5,
+    "tree.trunk": 0.8,
+    "tree.trunk_radius": 0.08,
+    "tree.branches": 6,
+    "leaves.length": 0.165,
+    "leaves.width": 0.45,
+    "leaves.colour": [
+      0.18,
+      0.4,
+      0.18
+    ],
+    "flowers.count": 30,
+    "flowers.size": 0.07,
+    "flowers.colour": [
+      0.98,
+      0.88,
+      0.25
+    ],
+    "flowers.group": 1,
+    "stems.colour": [
+      0.4,
+      0.32,
+      0.22
+    ],
+    "budget.triangles": 5950,
+    "tree.spread": 58
+  }
+}

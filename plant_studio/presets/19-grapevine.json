@@ -1,0 +1,26 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Grapevine",
+  "names": {
+    "ca": "Vinya",
+    "es": "Vid"
+  },
+  "values": {
+    "plant.mode": 1,
+    "shape.seed": 7,
+    "leaves.length": 0.16,
+    "leaves.width": 1.0,
+    "leaves.fold": 0.2,
+    "leaves.colour": [
+      0.25,
+      0.45,
+      0.16
+    ],
+    "stems.thickness": 1.5,
+    "cover.density": 90,
+    "cover.vines": 0.6,
+    "cover.flat": 0.5,
+    "budget.triangles": 9000
+  }
+}

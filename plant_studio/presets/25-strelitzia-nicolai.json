@@ -1,0 +1,29 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Strelitzia nicolai",
+  "names": {
+    "ca": "Estrelítzia gegant",
+    "es": "Ave del paraíso gigante"
+  },
+  "values": {
+    "shape.seed": 4,
+    "shape.radius": 1.5,
+    "shape.height": 3.2,
+    "leaves.colour": [
+      0.16,
+      0.38,
+      0.2
+    ],
+    "flowers.count": 3,
+    "flowers.size": 0.14,
+    "flowers.colour": [
+      0.96,
+      0.96,
+      0.98
+    ],
+    "plant.mode": 2,
+    "cactus.kind": 4,
+    "cactus.parts": 14
+  }
+}

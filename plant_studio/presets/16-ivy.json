@@ -1,0 +1,30 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Ivy",
+  "names": {
+    "ca": "Heura",
+    "es": "Hiedra"
+  },
+  "values": {
+    "plant.mode": 1,
+    "leaves.length": 0.11,
+    "leaves.width": 0.75,
+    "leaves.fold": 0.1,
+    "leaves.colour": [
+      0.12,
+      0.3,
+      0.14
+    ],
+    "leaves.variation": 0.3,
+    "stems.colour": [
+      0.3,
+      0.22,
+      0.14
+    ],
+    "cover.density": 260,
+    "cover.vines": 0.4,
+    "cover.flat": 0.9,
+    "budget.triangles": 10000
+  }
+}

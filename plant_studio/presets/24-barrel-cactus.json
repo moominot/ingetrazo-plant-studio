@@ -1,0 +1,28 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Barrel cactus",
+  "names": {
+    "ca": "Cactus de barril",
+    "es": "Cactus de barril"
+  },
+  "values": {
+    "plant.mode": 2,
+    "shape.radius": 0.25,
+    "shape.height": 0.5,
+    "cactus.kind": 2,
+    "cactus.parts": 14,
+    "leaves.colour": [
+      0.35,
+      0.52,
+      0.22
+    ],
+    "flowers.count": 8,
+    "flowers.size": 0.03,
+    "flowers.colour": [
+      0.95,
+      0.8,
+      0.15
+    ]
+  }
+}

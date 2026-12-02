@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Laurustinus",
+  "names": {
+    "ca": "Marfull",
+    "es": "Durillo"
+  },
+  "values": {
+    "shape.radius": 1.0,
+    "shape.height": 1.6,
+    "shape.seed": 5,
+    "leaves.length": 0.198,
+    "leaves.width": 0.65,
+    "leaves.colour": [
+      0.13,
+      0.3,
+      0.16
+    ],
+    "stems.count": 18,
+    "flowers.count": 37,
+    "flowers.size": 0.025,
+    "flowers.colour": [
+      0.97,
+      0.92,
+      0.93
+    ],
+    "flowers.group": 5,
+    "budget.triangles": 4800,
+    "stems.thickness": 0.7
+  }
+}

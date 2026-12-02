@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Wisteria",
+  "names": {
+    "ca": "Glicina",
+    "es": "Glicinia"
+  },
+  "values": {
+    "plant.mode": 1,
+    "shape.seed": 2,
+    "leaves.length": 0.11,
+    "leaves.width": 0.5,
+    "leaves.colour": [
+      0.28,
+      0.48,
+      0.2
+    ],
+    "cover.density": 220,
+    "cover.flat": 0.5,
+    "cover.offset": 0.06,
+    "cover.flowers": 45,
+    "flowers.size": 0.03,
+    "flowers.colour": [
+      0.62,
+      0.52,
+      0.85
+    ],
+    "flowers.group": 6,
+    "budget.triangles": 12000
+  }
+}

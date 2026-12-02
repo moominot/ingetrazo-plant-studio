@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Japanese pittosporum",
+  "names": {
+    "ca": "Pitòspor",
+    "es": "Pitosporo"
+  },
+  "values": {
+    "shape.radius": 1.0,
+    "shape.height": 1.3,
+    "shape.seed": 9,
+    "leaves.length": 0.198,
+    "leaves.width": 0.72,
+    "leaves.colour": [
+      0.2,
+      0.42,
+      0.2
+    ],
+    "stems.count": 16,
+    "flowers.count": 18,
+    "flowers.size": 0.03,
+    "flowers.colour": [
+      0.96,
+      0.93,
+      0.78
+    ],
+    "flowers.group": 3,
+    "budget.triangles": 4800,
+    "stems.thickness": 0.7
+  }
+}

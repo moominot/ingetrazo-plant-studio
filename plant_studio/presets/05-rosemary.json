@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Rosemary",
+  "names": {
+    "ca": "Romaní",
+    "es": "Romero"
+  },
+  "values": {
+    "shape.radius": 0.6,
+    "shape.height": 0.9,
+    "shape.seed": 8,
+    "leaves.length": 0.077,
+    "leaves.width": 0.2,
+    "leaves.colour": [
+      0.22,
+      0.38,
+      0.22
+    ],
+    "stems.count": 28,
+    "flowers.count": 37,
+    "flowers.size": 0.025,
+    "flowers.colour": [
+      0.55,
+      0.68,
+      0.9
+    ],
+    "flowers.group": 4,
+    "budget.triangles": 4000,
+    "stems.thickness": 0.7
+  }
+}

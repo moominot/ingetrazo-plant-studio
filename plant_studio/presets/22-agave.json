@@ -1,0 +1,22 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Agave",
+  "names": {
+    "ca": "Atzavara",
+    "es": "Pita"
+  },
+  "values": {
+    "plant.mode": 2,
+    "shape.seed": 2,
+    "shape.radius": 1.1,
+    "shape.height": 1.2,
+    "cactus.kind": 3,
+    "cactus.parts": 26,
+    "leaves.colour": [
+      0.4,
+      0.55,
+      0.45
+    ]
+  }
+}

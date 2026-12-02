@@ -7,7 +7,7 @@ pytest.importorskip("core.mesh", reason="set INGETRAZO_SRC to IngeTrazo's source
 
 from PySide6.QtWidgets import QApplication
 
-from plant_studio import engine, params, presets
+from plant_studio import cactus, climber, engine, params, presets, tree
 
 _app = QApplication.instance() or QApplication([])
 
@@ -16,7 +16,11 @@ def points(group):
     return [p for f in group.mesh.faces for p in f.vertices]
 
 
-@pytest.mark.parametrize("preset", presets.builtin(), ids=lambda p: p["id"])
+def of_kind(mode):
+    return [p for p in presets.builtin() if p["values"][params.MODE] == mode]
+
+
+@pytest.mark.parametrize("preset", of_kind(0), ids=lambda p: p["id"])
 def test_presets_build_within_budget_and_limits(preset):
     v = preset["values"]
     g = engine.build(v)
@@ -89,3 +93,67 @@ def test_replanting_after_the_user_edited_a_material_does_not_overwrite_it():
     reg["Mine - leaves"] = Material("Mine - leaves", color=(1.0, 0.0, 0.0), finish="matte")      # the user's edit
     engine.build({}, name="Mine", materials=reg)
     assert reg["Mine - leaves"].color == (1.0, 0.0, 0.0)     # kept; the new plant got "(2)"
+
+
+@pytest.mark.parametrize("preset", of_kind(2), ids=lambda p: p["id"])
+def test_cactus_presets_build_inside_their_size(preset):
+    v = preset["values"]
+    g = cactus.build(v)
+    pts = points(g)
+    assert 0 < engine.triangles(g) < 3000
+    assert min(p.z() for p in pts) > -0.06
+    assert max(p.z() for p in pts) < v["shape.height"] * 1.3 + 0.1
+    assert max(math.hypot(p.x(), p.y()) for p in pts) < max(v["shape.radius"], v["shape.height"]) * 1.4 + 0.1
+    assert g.xform is not None
+
+
+@pytest.mark.parametrize("preset", of_kind(1), ids=lambda p: p["id"])
+def test_climber_presets_stay_in_the_outline_and_in_the_budget(preset):
+    from PySide6.QtGui import QVector3D as V
+    v = preset["values"]
+    outline = [(0, 0), (3, 0), (3, 1.5), (1.5, 2.5), (0, 1.5)]            # a house-shaped silhouette
+    u, vv, n = climber.frame_for(V(0, -1, 0))
+    g = climber.build(outline, (V(0, 0, 0), u, vv, n), v)
+    assert 0 < engine.triangles(g) <= v["budget.triangles"] + 40
+    pts = points(g)
+    assert min(p.x() for p in pts) > -0.3 and max(p.x() for p in pts) < 3.3
+    assert min(p.y() for p in pts) > -0.3 and max(p.y() for p in pts) < 2.8
+    assert max(p.z() for p in pts) < 0.6                                   # it stays against the wall
+
+
+def test_climber_frame_has_up_on_a_wall_and_x_on_the_ground():
+    from PySide6.QtGui import QVector3D as V
+    for normal in (V(0, -1, 0), V(0, 1, 0), V(1, 0, 0)):
+        u, v, n = climber.frame_for(normal)
+        assert v.z() == pytest.approx(1.0) and abs(V.dotProduct(u, n)) < 1e-6
+    u, v, n = climber.frame_for(V(0, 0, 1))
+    assert u.x() == pytest.approx(1.0) and n.z() == pytest.approx(1.0)
+
+
+def test_a_climber_without_area_is_refused():
+    from PySide6.QtGui import QVector3D as V
+    u, v, n = climber.frame_for(V(0, -1, 0))
+    with pytest.raises(ValueError):
+        climber.build([(0, 0), (1, 0), (2, 0)], (V(0, 0, 0), u, v, n))
+
+
+def test_climber_density_changes_the_leaf_count_and_the_budget_caps_it():
+    from PySide6.QtGui import QVector3D as V
+    u, v, n = climber.frame_for(V(0, -1, 0))
+    rect = [(0, 0), (2, 0), (2, 2), (0, 2)]
+    few = engine.triangles(climber.build(rect, (V(0, 0, 0), u, v, n), {"cover.density": 30, "budget.triangles": 20000}))
+    many = engine.triangles(climber.build(rect, (V(0, 0, 0), u, v, n), {"cover.density": 300, "budget.triangles": 20000}))
+    capped = engine.triangles(climber.build(rect, (V(0, 0, 0), u, v, n), {"cover.density": 300, "budget.triangles": 1000}))
+    assert few < many and capped <= 1040
+
+
+@pytest.mark.parametrize("preset", of_kind(3), ids=lambda p: p["id"])
+def test_tree_presets_build_within_budget_and_size(preset):
+    v = preset["values"]
+    g = tree.build(v)
+    pts = points(g)
+    assert v["budget.triangles"] * 0.85 <= engine.triangles(g) <= v["budget.triangles"] + 60
+    assert min(p.z() for p in pts) > -0.1
+    assert max(p.z() for p in pts) < v["shape.height"] * 1.2 + 0.2
+    assert max(math.hypot(p.x(), p.y()) for p in pts) < v["shape.radius"] * 1.5 + 0.5
+    assert g.xform is not None

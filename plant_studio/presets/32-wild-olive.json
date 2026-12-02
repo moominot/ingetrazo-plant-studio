@@ -1,0 +1,36 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Wild olive",
+  "names": {
+    "ca": "Ullastre",
+    "es": "Acebuche"
+  },
+  "values": {
+    "plant.mode": 3,
+    "shape.seed": 8,
+    "shape.radius": 1.8,
+    "shape.height": 3.2,
+    "tree.trunk": 0.6,
+    "tree.trunk_radius": 0.12,
+    "tree.branches": 6,
+    "tree.lean": 0.75,
+    "leaves.length": 0.22,
+    "leaves.width": 0.3,
+    "leaves.colour": [
+      0.28,
+      0.4,
+      0.28
+    ],
+    "leaves.variation": 0.25,
+    "stems.colour": [
+      0.42,
+      0.36,
+      0.3
+    ],
+    "budget.triangles": 11000,
+    "tree.leaders": 2,
+    "tree.spread": 45,
+    "tree.fine": 3
+  }
+}

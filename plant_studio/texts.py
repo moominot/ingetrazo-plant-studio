@@ -54,6 +54,79 @@ _TABLE = {
         "Lo que puede costar la planta: las hojas llenan lo que dejan los tallos y las flores."),
     "Leaves wear their colour on both sides.": (
         "Les fulles porten el color per les dues cares.", "Las hojas llevan el color por las dos caras."),
+    # kinds of plant, cover and cactus
+    "Type": ("Tipus", "Tipo"),
+    "Shrub": ("Mata", "Mata"),
+    "Climber": ("Enfiladissa", "Trepadora"),
+    "Cactus": ("Cactus", "Cactus"),
+    "Cover": ("Cobertura", "Cobertura"),
+    "Cover…": ("Cobreix", "Cubre"),
+    "Rectangle": ("Rectangle", "Rectángulo"),
+    "Silhouette": ("Silueta", "Silueta"),
+    "Two corners: the climber covers that rectangle.": (
+        "Dos cantonades: l'enfiladissa cobreix aquest rectangle.", "Dos esquinas: la trepadora cubre ese rectángulo."),
+    "A click per point; Enter or a click on the first point closes it.": (
+        "Un clic per punt; Intro o un clic al primer punt el tanca.",
+        "Un clic por punto; Intro o un clic en el primer punto lo cierra."),
+    "Draw the area to cover. Esc to finish.": ("Dibuixa la zona a cobrir. Esc per acabar.",
+                                              "Dibuja la zona a cubrir. Esc para terminar."),
+    "Covered «{name}», {n} triangles.": ("Coberta «{name}», {n} triangles.", "Cubierta «{name}», {n} triángulos."),
+    "Click in the drawing to draw the area the climber covers; Esc to finish.": (
+        "Clica al dibuix per dibuixar la zona que cobreix l'enfiladissa; Esc per acabar.",
+        "Haz clic en el dibujo para dibujar la zona que cubre la trepadora; Esc para terminar."),
+    "Leaves per m²": ("Fulles per m²", "Hojas por m²"),
+    "How thickly the leaves grow. The budget below may allow fewer.": (
+        "Com de atapeïdes creixen les fulles. El pressupost pot permetre'n menys.",
+        "Cuán densas crecen las hojas. El presupuesto puede permitir menos."),
+    "Vine spacing": ("Separació de sarments", "Separación de sarmientos"),
+    "About how far apart the main stems start along the bottom.": (
+        "Més o menys la distància entre les tiges principals a la base.",
+        "Más o menos la distancia entre los tallos principales en la base."),
+    "Off the surface": ("Separació de la superfície", "Separación de la superficie"),
+    "How far the plant stands from the wall or ground.": (
+        "A quina distància de la paret o el terra queda la planta.",
+        "A qué distancia de la pared o el suelo queda la planta."),
+    "Leaves flat": ("Fulles planes", "Hojas planas"),
+    "1 = leaves lie against the surface, 0 = they stick out.": (
+        "1 = les fulles s'enganxen a la superfície, 0 = en sobresurten.",
+        "1 = las hojas se pegan a la superficie, 0 = sobresalen."),
+    "Flowers per m²": ("Flors per m²", "Flores por m²"),
+    "Flowers use the size and colour set under Flowers.": (
+        "Les flors fan servir la mida i el color de Flors.", "Las flores usan el tamaño y el color de Flores."),
+    "Kind": ("Classe", "Clase"),
+    "0 columnar (with arms), 1 prickly pear (pads), 2 barrel, 3 agave (rosette), 4 large-leaf clump (strelitzia).": (
+        "0 columnar (amb braços), 1 figuera de moro (pales), 2 de barril, 3 atzavara (roseta), 4 mata de fulla gran (estrelítzia).",
+        "0 columnar (con brazos), 1 chumbera (palas), 2 de barril, 3 pita (roseta), 4 mata de hoja grande (estrelitzia)."),
+    "Arms, pads or leaves": ("Braços, pales o fulles", "Brazos, palas u hojas"),
+    "Arms of a columnar cactus, pads of a prickly pear, leaves of an agave, ribs of a barrel cactus.": (
+        "Braços d'un cactus columnar, pales d'una figuera de moro, fulles d'una atzavara, costelles d'un cactus de barril.",
+        "Brazos de un cactus columnar, palas de una chumbera, hojas de una pita, costillas de un cactus de barril."),
+    "Tree": ("Arbre", "Árbol"),
+    "Trunk height": ("Alçada del tronc", "Altura del tronco"),
+    "Bare trunk below the crown.": ("Tronc nu sota la capçada.", "Tronco desnudo bajo la copa."),
+    "Trunk radius": ("Radi del tronc", "Radio del tronco"),
+    "At the base.": ("A la base.", "En la base."),
+    "Branches": ("Branques", "Ramas"),
+    "Each branch carries a tuft of leaves: more branches, a fuller crown.": (
+        "Cada branca porta un manat de fulles: més branques, capçada més plena.",
+        "Cada rama lleva un manojo de hojas: más ramas, copa más llena."),
+    "Crown": ("Capçada", "Copa"),
+    "0 round, 1 umbrella (stone pine), 2 conical.": (
+        "0 rodona, 1 de para-sol (pi pinyoner), 2 cònica.", "0 redonda, 1 de sombrilla (pino piñonero), 2 cónica."),
+    "Lean and twist": ("Inclinació i torsió", "Inclinación y torsión"),
+    "How much the trunk leans and twists: olive trees are gnarled.": (
+        "Quant s'inclina i es retorç el tronc: les oliveres són retorçudes.",
+        "Cuánto se inclina y retuerce el tronco: los olivos son retorcidos."),
+    "Gallery": ("Galeria", "Galería"),
+    "Shrubs": ("Mates", "Matas"),
+    "Climbers": ("Enfiladisses", "Trepadoras"),
+    "Cacti": ("Cactus", "Cactus"),
+    "Trees": ("Arbres", "Árboles"),
+    "Randomize": ("Aleatori", "Aleatorio"),
+    "Vary the settings a little and take a new variant. Press again for another: it always starts from the plant you chose.": (
+        "Varia una mica els ajustaments i pren una variant nova. Torna a prémer-ho per a una altra: sempre parteix de la planta que has triat.",
+        "Varía un poco los ajustes y toma una variante nueva. Púlsalo otra vez para otra: siempre parte de la planta que elegiste."),
+    "Variant {n}.": ("Variant {n}.", "Variante {n}."),
     # panel
     "Plant": ("Planta", "Planta"),
     "Click in the drawing where to plant it; Esc to finish.": (

@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Mulberry",
+  "names": {
+    "ca": "Morera",
+    "es": "Morera"
+  },
+  "values": {
+    "plant.mode": 3,
+    "shape.seed": 3,
+    "shape.radius": 3.5,
+    "shape.height": 7,
+    "tree.trunk": 2.0,
+    "tree.trunk_radius": 0.25,
+    "tree.branches": 6,
+    "leaves.length": 0.24,
+    "leaves.width": 0.9,
+    "leaves.colour": [
+      0.3,
+      0.5,
+      0.2
+    ],
+    "stems.colour": [
+      0.36,
+      0.3,
+      0.22
+    ],
+    "budget.triangles": 6800,
+    "tree.spread": 48
+  }
+}

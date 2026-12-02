@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Cotton lavender",
+  "names": {
+    "ca": "Santolina",
+    "es": "Santolina"
+  },
+  "values": {
+    "shape.radius": 0.45,
+    "shape.height": 0.4,
+    "shape.seed": 2,
+    "leaves.length": 0.055,
+    "leaves.width": 0.26,
+    "leaves.colour": [
+      0.62,
+      0.68,
+      0.58
+    ],
+    "stems.count": 36,
+    "flowers.count": 36,
+    "flowers.size": 0.02,
+    "flowers.colour": [
+      0.98,
+      0.82,
+      0.15
+    ],
+    "flowers.group": 1,
+    "budget.triangles": 3200,
+    "stems.thickness": 0.7
+  }
+}

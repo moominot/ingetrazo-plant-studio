@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Lavender",
+  "names": {
+    "ca": "Lavanda",
+    "es": "Lavanda"
+  },
+  "values": {
+    "shape.radius": 0.45,
+    "shape.height": 0.55,
+    "shape.seed": 5,
+    "leaves.length": 0.11,
+    "leaves.width": 0.26,
+    "leaves.colour": [
+      0.45,
+      0.52,
+      0.4
+    ],
+    "stems.count": 30,
+    "flowers.count": 60,
+    "flowers.size": 0.03,
+    "flowers.colour": [
+      0.55,
+      0.4,
+      0.8
+    ],
+    "flowers.group": 5,
+    "budget.triangles": 3520,
+    "stems.thickness": 0.7
+  }
+}

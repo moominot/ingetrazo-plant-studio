@@ -1,0 +1,31 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Jasmine",
+  "names": {
+    "ca": "Gessamí",
+    "es": "Jazmín"
+  },
+  "values": {
+    "plant.mode": 1,
+    "shape.seed": 3,
+    "leaves.length": 0.09,
+    "leaves.width": 0.5,
+    "leaves.colour": [
+      0.2,
+      0.45,
+      0.2
+    ],
+    "cover.density": 400,
+    "cover.vines": 0.35,
+    "cover.flowers": 35,
+    "flowers.size": 0.022,
+    "flowers.colour": [
+      0.98,
+      0.98,
+      0.95
+    ],
+    "flowers.group": 4,
+    "budget.triangles": 12000
+  }
+}

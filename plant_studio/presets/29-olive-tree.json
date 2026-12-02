@@ -1,0 +1,35 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Olive tree",
+  "names": {
+    "ca": "Olivera",
+    "es": "Olivo"
+  },
+  "values": {
+    "plant.mode": 3,
+    "shape.seed": 2,
+    "shape.radius": 2.2,
+    "shape.height": 4.5,
+    "tree.trunk": 1.0,
+    "tree.trunk_radius": 0.24,
+    "tree.branches": 6,
+    "tree.lean": 0.8,
+    "leaves.length": 0.26,
+    "leaves.width": 0.22,
+    "leaves.colour": [
+      0.36,
+      0.46,
+      0.32
+    ],
+    "leaves.variation": 0.25,
+    "stems.colour": [
+      0.45,
+      0.4,
+      0.34
+    ],
+    "budget.triangles": 11000,
+    "tree.leaders": 3,
+    "tree.spread": 42
+  }
+}

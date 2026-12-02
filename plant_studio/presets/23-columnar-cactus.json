@@ -1,0 +1,28 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Columnar cactus",
+  "names": {
+    "ca": "Cactus columnar",
+    "es": "Cactus columnar"
+  },
+  "values": {
+    "plant.mode": 2,
+    "shape.radius": 0.8,
+    "shape.height": 2.2,
+    "cactus.kind": 0,
+    "cactus.parts": 3,
+    "leaves.colour": [
+      0.22,
+      0.45,
+      0.28
+    ],
+    "flowers.count": 4,
+    "flowers.size": 0.05,
+    "flowers.colour": [
+      0.97,
+      0.95,
+      0.9
+    ]
+  }
+}

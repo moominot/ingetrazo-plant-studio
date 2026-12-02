@@ -6,22 +6,29 @@ from __future__ import annotations
 
 import json
 import logging
+import random
 from pathlib import Path
 
 from PySide6.QtCore import QSettings, QSize, Qt, Signal
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import (QCheckBox, QColorDialog, QDoubleSpinBox, QFileDialog, QHBoxLayout, QLabel, QMessageBox,
+from PySide6.QtWidgets import (QCheckBox, QGridLayout, QColorDialog, QDoubleSpinBox, QFileDialog, QHBoxLayout, QLabel, QMessageBox,
                                QScrollArea, QSizePolicy, QSpinBox, QToolButton, QVBoxLayout, QWidget)
 
-from . import engine, icons, params, presets, texts, wheel_guard
+from . import cactus, climber, engine, icons, params, presets, texts, tree, wheel_guard
 from .header_tools import HeaderTools
-from .tool import PlantTool
+from .tool import CoverTool, PlantTool
 from .texts import tr
 from .ui import Card, CentredButton, flat_style
 
 _log = logging.getLogger(__name__)
 _STATE = "plant_studio/state"
 _EXPERT = "plant_studio/expert"
+_SHAPE = "plant_studio/cover_shape"
+_CATEGORY = "plant_studio/category"
+
+#: The gallery's categories: one per kind of plant, then Custom (any kind, from its defaults).
+CATEGORIES = (("shrub", "Shrubs", "plant"), ("climber", "Climbers", "cover"), ("cactus", "Cacti", "cactus"),
+              ("tree", "Trees", "tree"), ("custom", "Custom", "expert"))
 _SMALL = "QToolButton { padding: 2px 6px; font-size: 11px; }"
 
 
@@ -81,7 +88,15 @@ class PlantPanel(QScrollArea):
         self.cards: dict = {}
         self.preset_buttons: dict = {}
         self._loading = True
-        self.tool = PlantTool(self.plant_at, self._tool_state, self.stop)
+        self.cover_shape = "rectangle"        # how a climber is drawn: "rectangle" or "silhouette"
+        self.category = "shrub"              # the gallery's category; "custom" = any kind of plant from its defaults
+        self.rng = random.Random()           # the dice of Randomize
+        self._rand_base = None               # what Randomize varies: the plant as chosen, not the last variation
+        self.category_buttons: dict = {}
+        self.mode_buttons: dict = {}
+        self.shape_buttons: dict = {}
+        self.plant_tool = PlantTool(self.plant_at, self._tool_state, self.stop, self.plant_size)
+        self.cover_tool = CoverTool(self.cover_at, self._tool_state, self.stop, lambda: self.cover_shape)
         self.values = params.defaults()
         self.expert = False
         self.setWidgetResizable(True)
@@ -113,6 +128,7 @@ class PlantPanel(QScrollArea):
         self.header = HeaderTools(self, [self.expert_button, self.help_button])
         lay.addWidget(self.header.own_row)
 
+        self._build_mode(lay)
         self._build_presets(lay)
         for group in params.TABS["plant"][1]:
             card = Card(tr(params.GROUPS[group]), key=group, icon=group, kind="form")
@@ -131,6 +147,46 @@ class PlantPanel(QScrollArea):
         wheel_guard.watch(self)
 
     # -- building ---------------------------------------------------------------------------
+    @property
+    def tool(self):
+        """The tool of the kind of plant on view: Plant for a shrub or a cactus, Cover for a climber."""
+        return self.cover_tool if self.mode == "climber" else self.plant_tool
+
+    @property
+    def mode(self) -> str:
+        return params.engine_of(self.values)
+
+    def _build_gallery(self, lay) -> None:
+        card = Card(tr("Gallery"), key="gallery", icon="plant", kind="column")
+        grid = QWidget()
+        g = QGridLayout(grid)
+        g.setContentsMargins(0, 0, 0, 0)
+        g.setSpacing(4)
+        for i, (name, label, icon) in enumerate(CATEGORIES):
+            b = _button(tr(label), icon, tr(label), height=26, icon=16, checkable=True)
+            b.clicked.connect(lambda _c=False, k=name: self.set_category(k))
+            g.addWidget(b, i // 2, i % 2)
+            self.category_buttons[name] = b
+        card.body_layout.addWidget(grid)
+        self.random_button = _button(tr("Randomize"), "dice", tr(
+            "Vary the settings a little and take a new variant. Press again for another: it always starts from the plant "
+            "you chose."), height=28)
+        self.random_button.clicked.connect(lambda _c=False: self.randomize())
+        card.body_layout.addWidget(self.random_button)
+        lay.addWidget(card)
+
+    def _build_mode(self, lay) -> None:
+        self._build_gallery(lay)
+        card = Card(tr("Type"), key="mode", icon="plant", kind="column")
+        self.type_card = card
+        for i, (name, label, icon) in enumerate((("shrub", "Shrub", "plant"), ("climber", "Climber", "cover"),
+                                                 ("cactus", "Cactus", "cactus"), ("tree", "Tree", "tree"))):
+            b = _button(tr(label), icon, tr(label), height=26, icon=16, checkable=True)
+            b.clicked.connect(lambda _c=False, k=i: self.set_mode(k))
+            card.body_layout.addWidget(b)
+            self.mode_buttons[name] = b
+        lay.addWidget(card)
+
     def _build_presets(self, lay) -> None:
         card = Card(tr("Presets"), key="presets", icon="plant", kind="column")
         self.presets_card = card
@@ -198,6 +254,17 @@ class PlantPanel(QScrollArea):
         self.save_button.clicked.connect(lambda _c=False: self.save_preset_dialog())
         self.import_button.clicked.connect(lambda _c=False: self.import_preset_dialog())
         self.plant_button.clicked.connect(lambda _c=False: self.toggle_tool())
+        self.shape_box = QWidget()
+        sh = QHBoxLayout(self.shape_box)
+        sh.setContentsMargins(0, 0, 0, 0)
+        sh.setSpacing(4)
+        for key, label, tip, icon in (("rectangle", "Rectangle", "Two corners: the climber covers that rectangle.", "rectangle"),
+                                      ("silhouette", "Silhouette", "A click per point; Enter or a click on the first point closes it.", "silhouette")):
+            b = _button(tr(label), icon, tr(tip), height=26, icon=16, checkable=True)
+            b.clicked.connect(lambda _c=False, k=key: self.set_cover_shape(k))
+            sh.addWidget(b)
+            self.shape_buttons[key] = b
+        lay.addWidget(self.shape_box)
         row = QHBoxLayout()
         row.setSpacing(4)
         row.addWidget(self.save_button)
@@ -210,6 +277,51 @@ class PlantPanel(QScrollArea):
         lay.addWidget(self.message)
 
     # -- values -----------------------------------------------------------------------------
+    def set_mode(self, mode: int) -> None:
+        """Change the kind of plant (0 shrub, 1 climber, 2 cactus, 3 tree): the first preset of that kind is loaded;
+        in the Custom category, the defaults of that kind."""
+        if params.ENGINES[mode] == self.mode:
+            self._apply_view()
+            return
+        if self._active():
+            self.stop()
+        first = next((p for p in presets.builtin() if p["values"][params.MODE] == mode), None)
+        if self.category == "custom" or first is None:
+            self.apply_values(params.resolve({params.MODE: mode}))
+        else:
+            self.apply_values(first["values"])
+
+    def set_category(self, category: str) -> None:
+        """Pick a gallery category: a kind of plant (its first preset is loaded) or Custom (the plant as it is, any
+        kind from here on)."""
+        if category not in dict((c[0], c) for c in CATEGORIES):
+            return
+        if self._active():
+            self.stop()
+        self.category = category
+        if category != "custom":
+            self.set_mode(params.ENGINES.index(category))
+        self._apply_view()
+        if self._persist and not self._loading:
+            QSettings().setValue(_CATEGORY, category)
+
+    def randomize(self, amount: float = 0.25) -> None:
+        """A variation of the plant as chosen: new variant, sizes, counts and colours moved a little. Pressing it again
+        varies the same starting plant, so it never drifts away."""
+        if self._rand_base is None:
+            self._rand_base = dict(self.values)
+        self.values = params.randomize(self._rand_base, self.rng, amount)
+        self._sync_all()
+        self._save_state()
+        self.say(tr("Variant {n}.").format(n=self.values["shape.seed"]))
+
+    def set_cover_shape(self, shape: str) -> None:
+        self.cover_shape = "silhouette" if shape == "silhouette" else "rectangle"
+        for k, b in self.shape_buttons.items():
+            b.setChecked(k == self.cover_shape)
+        if self._persist and not self._loading:
+            QSettings().setValue(_SHAPE, self.cover_shape)
+
     def set_value(self, key: str, value) -> None:
         p = params.BY_KEY[key]
         v = params.clamp(p, value)
@@ -217,12 +329,16 @@ class PlantPanel(QScrollArea):
             self._sync_row(key)
             return
         self.values[key] = v
+        self._rand_base = None
         self._sync_row(key)
         self._refresh_presets()
         self._save_state()
 
     def apply_values(self, values: dict) -> None:
         self.values = params.resolve(values)
+        self._rand_base = None
+        if self.category != "custom":
+            self.category = self.mode                 # an imported preset of another kind moves the gallery with it
         self._sync_all()
         self._save_state()
 
@@ -249,6 +365,7 @@ class PlantPanel(QScrollArea):
         for key in self.rows:
             self._sync_row(key)
         self._refresh_presets()
+        self._apply_view()
 
     def current_preset_id(self):
         for p in presets.builtin():
@@ -271,10 +388,32 @@ class PlantPanel(QScrollArea):
             QSettings().setValue(_EXPERT, "true" if self.expert else "false")
 
     def _apply_view(self) -> None:
+        mode = self.mode
+
+        def shown(r) -> bool:
+            return params.applies(r["param"], mode) and (self.expert or r["param"].simple)
+
         for key, row in self.rows.items():
-            row["card"].form.setRowVisible(row["box"], self.expert or row["param"].simple)
+            row["card"].form.setRowVisible(row["box"], shown(row))
         for group, card in self.cards.items():
-            card.setVisible(any(self.expert or r["param"].simple for r in self.rows.values() if r["card"] is card))
+            card.setVisible(any(shown(r) for r in self.rows.values() if r["card"] is card))
+        custom = self.category == "custom"
+        mine = set() if custom else {p["id"] for p in presets.builtin()
+                                     if params.ENGINES[p["values"][params.MODE]] == mode}
+        self.type_card.setVisible(custom)
+        for name, b in self.category_buttons.items():
+            b.setChecked(name == self.category)
+        for pid, b in self.preset_buttons.items():
+            b.setVisible(pid in mine)
+        self.presets_card.setVisible(bool(mine))
+        for name, b in self.mode_buttons.items():
+            b.setChecked(name == mode)
+        for k, b in self.shape_buttons.items():
+            b.setChecked(k == self.cover_shape)
+        self.shape_box.setVisible(mode == "climber")
+        self.plant_button.setText(tr("Cover") if mode == "climber" else tr("Plant"))
+        self.plant_button.setToolTip(tr("Click in the drawing to draw the area the climber covers; Esc to finish.")
+                                     if mode == "climber" else tr("Click in the drawing where to plant it; Esc to finish."))
 
     def show_help(self) -> None:
         QMessageBox.information(self, tr("Plant Studio"), tr(
@@ -294,6 +433,9 @@ class PlantPanel(QScrollArea):
             except (ValueError, KeyError, TypeError):
                 values = first
             self.expert = str(s.value(_EXPERT, "false")).lower() == "true"
+            saved = str(s.value(_CATEGORY, "shrub"))
+            self.category = saved if saved in dict((c[0], c) for c in CATEGORIES) else "shrub"
+            self.cover_shape = "silhouette" if str(s.value(_SHAPE, "")) == "silhouette" else "rectangle"
         self.values = params.resolve(values)
 
     def _save_state(self) -> None:
@@ -306,7 +448,9 @@ class PlantPanel(QScrollArea):
 
     def _name(self) -> str:
         pid = self.current_preset_id()
-        return presets.label(presets.get(pid), _lang()) if pid else tr("Plant")
+        if pid:
+            return presets.label(presets.get(pid), _lang())
+        return tr({"climber": "Climber", "cactus": "Cactus", "tree": "Tree"}.get(self.mode, "Plant"))
 
     # -- the tool: the click says where ---------------------------------------------------------
     def _active(self) -> bool:
@@ -321,7 +465,7 @@ class PlantPanel(QScrollArea):
         if not self._active():
             vp.set_active_tool(self.tool)
         self.plant_button.setChecked(True)
-        self.say(tr("Click where to plant. Esc to finish."))
+        self.say(self._hint())
         focus = getattr(vp, "setFocus", None)
         if callable(focus):
             focus()
@@ -340,8 +484,16 @@ class PlantPanel(QScrollArea):
 
     def _tool_state(self, active: bool) -> None:
         self.plant_button.setChecked(active)
-        if not active and self.message.text() == tr("Click where to plant. Esc to finish."):
+        if not active and self.message.text() in (tr("Click where to plant. Esc to finish."),
+                                                  tr("Draw the area to cover. Esc to finish.")):
             self.message.clear()
+
+    def _hint(self) -> str:
+        return tr("Draw the area to cover. Esc to finish.") if self.mode == "climber"             else tr("Click where to plant. Esc to finish.")
+
+    def plant_size(self) -> tuple:
+        """``(radius, height)`` of the plant the next click would plant: what the outline before the click draws."""
+        return self.values["shape.radius"], self.values["shape.height"]
 
     def plant_at(self, point, viewport=None):
         """Plant the shrub with the current settings with its base at ``point``: ONE undo step. Returns the group or None."""
@@ -350,7 +502,7 @@ class PlantPanel(QScrollArea):
         values, name, made = dict(self.values), self._name(), []
 
         def mutate(scene) -> None:
-            g = engine.build(values, name=name, materials=scene.materials)
+            g = {"cactus": cactus.build, "tree": tree.build}.get(self.mode, engine.build)(values, name=name, materials=scene.materials)
             g.xform.translate(point.x(), point.y(), point.z())
             scene.groups.append(g)
             made.append(g)
@@ -368,6 +520,36 @@ class PlantPanel(QScrollArea):
         if notify is not None:
             notify()
         self.say(tr("Planted «{name}», {n} triangles.").format(name=name, n=engine.triangles(made[0])))
+        return made[0]
+
+    def cover_at(self, corners, normal, viewport=None):
+        """Cover the drawn outline (3D points on one plane) with the climber: ONE undo step. Returns the group or None."""
+        from PySide6.QtGui import QVector3D
+        from core.history import SnapshotImport
+        vp = viewport or self.app.viewport
+        values, name, made = dict(self.values), self._name(), []
+        u, v, n = climber.frame_for(normal)
+        origin = QVector3D(corners[0])
+        outline = [(QVector3D.dotProduct(p - origin, u), QVector3D.dotProduct(p - origin, v)) for p in corners]
+
+        def mutate(scene) -> None:
+            g = climber.build(outline, (origin, u, v, n), values, name=name, materials=scene.materials)
+            scene.groups.append(g)
+            made.append(g)
+
+        try:
+            ok = vp.history.execute(SnapshotImport(mutate))
+        except Exception as exc:  # noqa: BLE001 - say it, never break the program
+            _log.exception("could not cover")
+            self.say(tr("Could not plant: {why}").format(why=exc))
+            return None
+        if ok is False or not made:
+            self.say(tr("Could not plant: {why}").format(why=getattr(vp.history, "last_error", "") or "?"))
+            return None
+        notify = getattr(vp, "notify_scene_changed", None)
+        if notify is not None:
+            notify()
+        self.say(tr("Covered «{name}», {n} triangles.").format(name=name, n=engine.triangles(made[0])))
         return made[0]
 
     def save_preset(self, path) -> None:

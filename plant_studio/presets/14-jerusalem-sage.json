@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Jerusalem sage",
+  "names": {
+    "ca": "Salvia groga",
+    "es": "Salvia amarilla"
+  },
+  "values": {
+    "shape.radius": 0.9,
+    "shape.height": 0.8,
+    "shape.seed": 3,
+    "leaves.length": 0.154,
+    "leaves.width": 0.59,
+    "leaves.colour": [
+      0.46,
+      0.54,
+      0.4
+    ],
+    "stems.count": 20,
+    "flowers.count": 27,
+    "flowers.size": 0.045,
+    "flowers.colour": [
+      0.98,
+      0.8,
+      0.18
+    ],
+    "flowers.group": 3,
+    "budget.triangles": 4000,
+    "stems.thickness": 0.7
+  }
+}

@@ -20,6 +20,16 @@ from . import params
 DOME_MARGIN = 1.08
 
 
+def hide_outline(mesh, face) -> None:
+    """Hide the edges of a foliage face: in the 3D view the dark outline of thousands of small leaves would drown
+    their colour (the edge is drawn on top of every triangle). Hidden edges draw neither as lines nor as profiles."""
+    loop = face.loop
+    for i in range(len(loop)):
+        e = mesh.find_edge(loop[i], loop[(i + 1) % len(loop)])
+        if e is not None:
+            e.hidden = True
+
+
 def _norm(v):
     n = v.length()
     return v / n if n > 1e-9 else type(v)(0, 0, 1)
@@ -85,12 +95,14 @@ def build(values: dict | None = None, name: str = "Plant", materials: dict | Non
                 paints[key] = materials[register(materials, mat)].face_attrs()
         return paints[key]
 
-    def add(pts, attrs, ref):
+    def add(pts, attrs, ref, hide=False):
         n = QVector3D.crossProduct(pts[1] - pts[0], pts[2] - pts[0])
         if QVector3D.dotProduct(n, ref) < 0:
             pts = pts[::-1]
         f = mesh.add_face(pts)
         f.attrs.update(attrs)
+        if hide:
+            hide_outline(mesh, f)
         if two_sided:
             f.attrs["back"] = True
 
@@ -149,8 +161,8 @@ def build(values: dict | None = None, name: str = "Plant", materials: dict | Non
             for k in range(3):
                 k2 = (k + 1) % 3
                 ref = (ring0[k] + ring0[k2] + ring1[k] + ring1[k2]) * 0.25 - (a + b) * 0.5
-                add([ring0[k], ring0[k2], ring1[k2]], paint("stems", stem_col), ref)
-                add([ring0[k], ring1[k2], ring1[k]], paint("stems", stem_col), ref)
+                add([ring0[k], ring0[k2], ring1[k2]], paint("stems", stem_col), ref, hide=True)
+                add([ring0[k], ring1[k2], ring1[k]], paint("stems", stem_col), ref, hide=True)
         ends.append(c)
         for j in range(per):
             if j % 5 < 3:                                 # most leaves along the last stretch of the stem
@@ -173,8 +185,8 @@ def build(values: dict | None = None, name: str = "Plant", materials: dict | Non
             wl = mid_l + w * (lw / 2) + n * (lw * fold)
             wr = mid_l - w * (lw / 2) + n * (lw * fold)
             col = tone_of(leaf_col, var)
-            add([p, wr, tip], col, n)
-            add([p, tip, wl], col, n)
+            add([p, wr, tip], col, n, hide=True)
+            add([p, tip, wl], col, n, hide=True)
 
     # Flowers: five-petal stars, in groups at the tips of some stems.
     site = None
@@ -191,7 +203,7 @@ def build(values: dict | None = None, name: str = "Plant", materials: dict | Non
                 for i in range(10)]
         col = paint("flowers", flower_col)
         for i in range(10):
-            add([top, ring[i], ring[(i + 1) % 10]], col, nrm)
+            add([top, ring[i], ring[(i + 1) % 10]], col, nrm, hide=True)
 
     group = Group(mesh, name=name)
     group.xform = QMatrix4x4()

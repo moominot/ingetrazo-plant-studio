@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Bougainvillea",
+  "names": {
+    "ca": "Buguenvíl·lea",
+    "es": "Buganvilla"
+  },
+  "values": {
+    "plant.mode": 1,
+    "shape.seed": 5,
+    "leaves.length": 0.09,
+    "leaves.width": 0.6,
+    "leaves.colour": [
+      0.22,
+      0.42,
+      0.18
+    ],
+    "cover.density": 300,
+    "cover.flat": 0.6,
+    "cover.offset": 0.05,
+    "cover.flowers": 110,
+    "flowers.size": 0.03,
+    "flowers.colour": [
+      0.8,
+      0.12,
+      0.48
+    ],
+    "flowers.group": 5,
+    "budget.triangles": 14000
+  }
+}

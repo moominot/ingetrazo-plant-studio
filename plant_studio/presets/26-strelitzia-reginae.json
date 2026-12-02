@@ -1,0 +1,29 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Strelitzia reginae",
+  "names": {
+    "ca": "Ocell del paradís",
+    "es": "Ave del paraíso"
+  },
+  "values": {
+    "shape.seed": 6,
+    "shape.radius": 0.95,
+    "shape.height": 1.6,
+    "leaves.colour": [
+      0.18,
+      0.42,
+      0.3
+    ],
+    "flowers.count": 4,
+    "flowers.size": 0.08,
+    "flowers.colour": [
+      0.97,
+      0.55,
+      0.08
+    ],
+    "plant.mode": 2,
+    "cactus.kind": 4,
+    "cactus.parts": 12
+  }
+}

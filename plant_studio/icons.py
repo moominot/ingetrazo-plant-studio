@@ -155,7 +155,67 @@ def _help(p, ink):
     _dot(p, 24, 41, 0.1)
 
 
-_DRAW = {"plant": _plant, "shape": _shape, "leaves": _leaves, "stems": _stems, "flowers": _flowers,
+def _cover(p, ink):                      # a wall with a leafy corner: what a climber covers
+    p.drawRect(QRectF(7, 8, 34, 32))
+    _fill(p, _leaf_path(7, 40, 22, 22, 0.3), 90)
+    _fill(p, _leaf_path(7, 40, 28, 38, 0.3), 70)
+    _fill(p, _leaf_path(15, 30, 14, 14, 0.3), 70)
+    _dot(p, 34, 14, 2.6)
+
+
+def _rectangle(p, ink):
+    p.drawRect(QRectF(8, 12, 32, 24))
+    _dot(p, 8, 12, 2.6)
+    _dot(p, 40, 36, 2.6)
+
+
+def _silhouette(p, ink):
+    path = QPainterPath(QPointF(8, 34))
+    path.lineTo(QPointF(14, 14))
+    path.lineTo(QPointF(26, 22))
+    path.lineTo(QPointF(36, 8))
+    path.lineTo(QPointF(41, 32))
+    path.closeSubpath()
+    p.drawPath(path)
+    _dot(p, 8, 34, 2.6)
+
+
+def _cactus(p, ink):                     # a columnar cactus with two arms
+    body = QPainterPath(QPointF(20, 42))
+    body.lineTo(QPointF(20, 10))
+    body.quadTo(QPointF(24, 4), QPointF(28, 10))
+    body.lineTo(QPointF(28, 42))
+    _fill(p, body, 70)
+    arm = QPainterPath(QPointF(20, 30))
+    arm.lineTo(QPointF(12, 30))
+    arm.lineTo(QPointF(12, 18))
+    p.drawPath(arm)
+    arm2 = QPainterPath(QPointF(28, 26))
+    arm2.lineTo(QPointF(36, 26))
+    arm2.lineTo(QPointF(36, 14))
+    p.drawPath(arm2)
+    _dot(p, 24, 7, 2.4)
+    p.drawLine(QPointF(8, 42), QPointF(40, 42))
+
+
+def _tree(p, ink):                       # a trunk under a round crown
+    p.drawLine(QPointF(24, 42), QPointF(24, 26))
+    p.drawLine(QPointF(24, 34), QPointF(31, 28))
+    crown = QPainterPath()
+    crown.addEllipse(QPointF(24, 17), 15, 12)
+    _fill(p, crown, 70)
+    _dot(p, 18, 15, 2.2)
+    _dot(p, 29, 19, 2.2)
+    p.drawLine(QPointF(14, 42), QPointF(34, 42))
+
+
+def _dice(p, ink):                       # a die
+    p.drawRoundedRect(QRectF(8, 8, 32, 32), 6, 6)
+    for x, y in ((17, 17), (31, 31), (31, 17), (17, 31)):
+        _dot(p, x, y, 3.0)
+
+
+_DRAW = {"dice": _dice, "tree": _tree, "cover": _cover, "rectangle": _rectangle, "silhouette": _silhouette, "cactus": _cactus, "plant": _plant, "shape": _shape, "leaves": _leaves, "stems": _stems, "flowers": _flowers,
          "budget": _detail, "save": _save, "open": _open, "reset": _reset, "expert": _expert, "help": _help}
 
 

@@ -4,7 +4,7 @@ Garden plants for [IngeTrazo](https://github.com/moominot), light enough to plan
 
 Plants are **generated**, not downloaded: a rounded shrub (stems, 3D folded leaves, flowers) from a handful of settings, with a **triangle budget** you choose. A plant is a component, so its copies share one mesh: in the file, in Blender and in the 3D view.
 
-## State: 0.2.0, first panel
+## State: first panel (gallery, four kinds of plant)
 
 | Done | Not yet |
 |---|---|
@@ -35,3 +35,8 @@ INGETRAZO_SRC=<IngeTrazo source> QT_QPA_PLATFORM=offscreen python -m pytest test
 ## Licence
 
 GPL-3.0-or-later.
+
+
+## Kinds of plant
+
+Shrub, climber (draw a rectangle or a silhouette on a wall and it covers it), cactus (columnar, prickly pear, barrel, agave) and tree. The panel's **gallery** groups the 34 built-in presets by kind, has a **Randomize** button (a variation of the chosen plant, never drifting) and a **Custom** category to build any kind from its defaults.

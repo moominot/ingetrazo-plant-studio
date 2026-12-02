@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Myrtle",
+  "names": {
+    "ca": "Murta",
+    "es": "Mirto"
+  },
+  "values": {
+    "shape.radius": 0.7,
+    "shape.height": 1.1,
+    "shape.seed": 6,
+    "leaves.length": 0.088,
+    "leaves.width": 0.59,
+    "leaves.colour": [
+      0.15,
+      0.34,
+      0.17
+    ],
+    "stems.count": 24,
+    "flowers.count": 45,
+    "flowers.size": 0.02,
+    "flowers.colour": [
+      0.97,
+      0.97,
+      0.94
+    ],
+    "flowers.group": 3,
+    "budget.triangles": 4000,
+    "stems.thickness": 0.7
+  }
+}

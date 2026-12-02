@@ -1,0 +1,32 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Carob tree",
+  "names": {
+    "ca": "Garrover",
+    "es": "Algarrobo"
+  },
+  "values": {
+    "plant.mode": 3,
+    "shape.seed": 9,
+    "shape.radius": 4.0,
+    "shape.height": 8,
+    "tree.trunk": 1.8,
+    "tree.trunk_radius": 0.3,
+    "tree.branches": 6,
+    "leaves.length": 0.195,
+    "leaves.width": 0.6,
+    "leaves.colour": [
+      0.14,
+      0.32,
+      0.15
+    ],
+    "stems.colour": [
+      0.32,
+      0.25,
+      0.2
+    ],
+    "budget.triangles": 8500,
+    "tree.spread": 55
+  }
+}

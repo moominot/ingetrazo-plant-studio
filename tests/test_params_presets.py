@@ -18,7 +18,7 @@ def test_every_param_is_described_once_and_valid():
 
 def test_clamp_and_unknown_keys():
     v = params.resolve({"shape.radius": 99, "stems.count": 2.6, "leaves.colour": (2, -1, 0.5)})
-    assert v["shape.radius"] == 3.0
+    assert v["shape.radius"] == 8.0
     assert v["stems.count"] == 4                       # forced to its minimum, an int
     assert v["leaves.colour"] == (1.0, 0.0, 0.5)
     with pytest.raises(KeyError):
@@ -58,3 +58,28 @@ def test_foreign_or_newer_or_broken_files_are_refused(tmp_path):
         f.write_text(body, encoding="utf-8")
         with pytest.raises(ValueError):
             presets.read(f)
+
+
+def test_randomize_varies_inside_the_limits_and_keeps_what_must_stay():
+    import random
+    base = presets.get("21-prickly-pear")["values"]
+    out = params.randomize(base, random.Random(1))
+    assert out != base and out["shape.seed"] != base["shape.seed"]
+    for key in (params.MODE, "cactus.kind", "budget.triangles", "budget.two_sided"):
+        assert out[key] == base[key]
+    for p in params.PARAMS:
+        if p.kind in ("number", "int"):
+            assert p.lo <= out[p.key] <= p.hi
+    assert out["shape.height"] != base["shape.height"]
+    assert out["cover.density"] == base["cover.density"]            # a setting of another kind of plant is left alone
+    assert params.randomize(base, random.Random(1)) == out          # the same dice, the same variation
+    assert params.randomize(base, random.Random(2)) != out
+
+
+def test_randomize_does_not_invent_flowers_and_keeps_colours_valid():
+    import random
+    base = presets.get("22-agave")["values"]                        # no flowers
+    for seed in range(20):
+        out = params.randomize(base, random.Random(seed), 0.6)
+        assert out["flowers.count"] == 0
+        assert all(0.0 <= c <= 1.0 for c in out["leaves.colour"])

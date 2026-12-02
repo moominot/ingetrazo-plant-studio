@@ -1,0 +1,35 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Stone pine",
+  "names": {
+    "ca": "Pi pinyer",
+    "es": "Pino piñonero"
+  },
+  "values": {
+    "plant.mode": 3,
+    "shape.seed": 5,
+    "shape.radius": 4.6,
+    "shape.height": 9,
+    "tree.trunk": 6.4,
+    "tree.trunk_radius": 0.34,
+    "tree.branches": 8,
+    "tree.crown": 1,
+    "tree.lean": 0.3,
+    "leaves.length": 0.55,
+    "leaves.width": 0.1,
+    "leaves.fold": 0.05,
+    "leaves.colour": [
+      0.16,
+      0.34,
+      0.18
+    ],
+    "stems.colour": [
+      0.4,
+      0.27,
+      0.18
+    ],
+    "budget.triangles": 9000,
+    "tree.spread": 78
+  }
+}
