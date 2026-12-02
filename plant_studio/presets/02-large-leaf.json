@@ -1,0 +1,23 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Large-leaf shrub",
+  "names": {
+    "ca": "Arbust de fulla gran",
+    "es": "Arbusto de hoja grande"
+  },
+  "values": {
+    "shape.radius": 0.7,
+    "shape.height": 1.0,
+    "shape.seed": 11,
+    "leaves.length": 0.16,
+    "leaves.width": 0.7,
+    "leaves.colour": [
+      0.16,
+      0.38,
+      0.22
+    ],
+    "stems.count": 16,
+    "budget.triangles": 1800
+  }
+}

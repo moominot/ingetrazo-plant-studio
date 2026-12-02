@@ -1,0 +1,28 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Low white-flowered shrub",
+  "names": {
+    "ca": "Mata baixa de flor blanca",
+    "es": "Mata baja de flor blanca"
+  },
+  "values": {
+    "shape.radius": 0.5,
+    "shape.height": 0.5,
+    "shape.seed": 7,
+    "leaves.length": 0.085,
+    "leaves.colour": [
+      0.2,
+      0.4,
+      0.14
+    ],
+    "stems.count": 20,
+    "flowers.count": 18,
+    "flowers.size": 0.075,
+    "flowers.colour": [
+      1.0,
+      1.0,
+      0.95
+    ]
+  }
+}

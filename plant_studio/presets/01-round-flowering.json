@@ -1,0 +1,13 @@
+{
+  "format": "plant-studio-preset",
+  "version": 1,
+  "name": "Round flowering shrub",
+  "names": {
+    "ca": "Mata rodona florida",
+    "es": "Mata redonda florida"
+  },
+  "values": {
+    "shape.seed": 3,
+    "flowers.count": 15
+  }
+}
