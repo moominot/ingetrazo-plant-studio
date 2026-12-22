@@ -1,5 +1,7 @@
 # Plant Studio
 
+**Website of the extensions:** <https://moominot.github.io/extensions-ingetrazo/>
+
 Garden plants for [IngeTrazo](https://github.com/moominot), light enough to plant by the hundred.
 
 Plants are **generated**, not downloaded: a rounded shrub (stems, 3D folded leaves, flowers) from a handful of settings, with a **triangle budget** you choose. A plant is a component, so its copies share one mesh: in the file, in Blender and in the 3D view.
