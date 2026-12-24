@@ -24,8 +24,9 @@ Llegeix la guia d'estil de les extensions: `guia-estil-extensions/GUIA.md` (còp
 - **Determinista**: mateixos valors i mateixa variant (`shape.seed`) donen la mateixa planta.
 - **Una planta és un component** (`xform` no nul): les còpies comparteixen malla. Comprovat: 200 còpies → 1 malla al GLB i a Blender, i el viewport les dibuixa en uns 6 ms. Variar un parterre vol dir generar unes quantes variants i repartir-les, no una per còpia.
 - **Colors = materials amb nom** (`engine.build(..., materials=scene.materials)`): «<planta> - leaves» (3 tons: dark/mitjà/light), «- stems», «- flowers». El sufix `leaves` és el que fa que Render Studio detecti les fulles com a **Foliage** (translucidesa) pel nom; la detecció (`materials.py` de Render Studio, `_DETECT`) només accepta plurals i col·lectius (fulles, hojas, leaves, foliage…), mai «leaf/fulla/hoja» sols (hi ha la «hoja de puerta»). Si es canvia el sufix, cal canviar la detecció.
-- Pressupost: tiges i flors primer, les fulles omplen la resta (`budget.triangles`).
-- Textos de la interfície en anglès al codi, amb català i castellà a part (com la resta d'extensions).
+- Pressupost: tiges i flors primer, les fulles omplen la resta (`budget.triangles`); a les enfiladisses, si fulles i flors no hi caben, es redueixen en la mateixa proporció, i els sarments es reparteixen per tota la silueta.
+- Textos de la interfície en anglès al codi, amb català i castellà a `texts.py` i 18 idiomes més a `locale/*.json` (també els noms dels predefinits). Tot text nou va als 20 idiomes; una prova ho comprova.
+- Les plantes són esquemàtiques i no pretenen ser fidels a la realitat: es diu a l'ajuda, al README i a la descripció del catàleg.
 - Mòduls purs (`params`, `presets`) sense Qt ni IngeTrazo; el motor importa `core` quan construeix.
 
 ## Pendent

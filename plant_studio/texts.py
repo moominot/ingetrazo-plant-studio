@@ -1,6 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The extension's words: English in the code, Catalan and Spanish here."""
+"""The extension's words: English in the code, Catalan and Spanish here, the other languages in ``locale/*.json``."""
 from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
 
 LANGUAGE = lambda: "en"  # noqa: E731 - setup() points it at IngeTrazo's
 
@@ -127,6 +131,33 @@ _TABLE = {
         "Varia una mica els ajustaments i pren una variant nova. Torna a prémer-ho per a una altra: sempre parteix de la planta que has triat.",
         "Varía un poco los ajustes y toma una variante nueva. Púlsalo otra vez para otra: siempre parte de la planta que elegiste."),
     "Variant {n}.": ("Variant {n}.", "Variante {n}."),
+    "Branch angle": (
+        "Angle de les branques",
+        "Ángulo de las ramas"),
+    "Degrees from the vertical at which the main branches leave: a stone pine's are nearly flat.": (
+        "Graus des de la vertical amb què surten les branques principals: les del pi pinyoner són gairebé planes.",
+        "Grados desde la vertical con que salen las ramas principales: las del pino piñonero son casi planas."),
+    "Fineness": (
+        "Finor",
+        "Finura"),
+    "How many times the branches fork again: more is a finer, fuller crown (and more triangles of wood).": (
+        "Quantes vegades es tornen a bifurcar les branques: més vol dir una capçada més fina i plena (i més triangles de fusta).",
+        "Cuántas veces se vuelven a bifurcar las ramas: más es una copa más fina y llena (y más triángulos de madera)."),
+    "Droop": (
+        "Caiguda",
+        "Caída"),
+    "Bends the twigs down (positive) or up (negative).": (
+        "Doblega els branquillons cap avall (positiu) o cap amunt (negatiu).",
+        "Dobla las ramitas hacia abajo (positivo) o hacia arriba (negativo)."),
+    "The trunk parts into this many stems low down, like an olive tree.": (
+        "El tronc es divideix a baix en aquest nombre de tiges, com una olivera.",
+        "El tronco se divide abajo en este número de tallos, como un olivo."),
+    "Click the title to fold or unfold this group": (
+        "Clic al títol per plegar o desplegar el grup",
+        "Clic en el título para plegar o desplegar el grupo"),
+    "The plants are schematic: they suggest a garden at a low cost and do not aim to look true to life.": (
+        "Les plantes són esquemàtiques: suggereixen un jardí amb poc cost i no pretenen ser fidels a la realitat.",
+        "Las plantas son esquemáticas: sugieren un jardín con poco coste y no pretenden ser fieles a la realidad."),
     # panel
     "Plant": ("Planta", "Planta"),
     "Click in the drawing where to plant it; Esc to finish.": (
@@ -174,13 +205,18 @@ _TABLE = {
 }
 
 
+@lru_cache(maxsize=None)
+def _catalogue(lang: str) -> dict:
+    """The words of ``locale/<lang>.json``: the exact language first (pt-BR, zh-TW), then the same without its region."""
+    files = {p.stem.lower(): p for p in (Path(__file__).parent / "locale").glob("*.json")}
+    lang = lang.replace("_", "-")
+    path = files.get(lang) or files.get(lang.split("-")[0]) or files.get({"pt": "pt-br", "zh": "zh-cn"}.get(lang.split("-")[0]))
+    return json.loads(path.read_text(encoding="utf-8")) if path else {}
+
+
 def tr(text: str) -> str:
-    entry = _TABLE.get(text)
-    if entry is None:
-        return text
     lang = str(LANGUAGE() or "en").lower()
-    if lang.startswith("ca"):
-        return entry[0]
-    if lang.startswith("es"):
-        return entry[1]
-    return text
+    if lang[:2] in ("ca", "es"):
+        entry = _TABLE.get(text)
+        return text if entry is None else entry[0 if lang.startswith("ca") else 1]
+    return text if lang.startswith("en") else _catalogue(lang).get(text, text)

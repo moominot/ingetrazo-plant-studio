@@ -7,6 +7,9 @@ usual shrubs; every setting is open in expert mode and any plant can be saved
 as a preset file. A plant is a component, so its copies share one mesh, and its
 colours are materials with a name, so editing one recolours every copy.
 
+The plants are schematic: they suggest a garden and do not aim to look true to
+life.
+
 An extension for IngeTrazo (setup(app), docs/plugins.md).
 
 Install: copy the ``plant_studio`` folder into IngeTrazo's plugins folder
@@ -14,7 +17,7 @@ Install: copy the ``plant_studio`` folder into IngeTrazo's plugins folder
 """
 from __future__ import annotations
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 
 def _language() -> str:

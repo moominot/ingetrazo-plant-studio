@@ -36,6 +36,11 @@ def _lang() -> str:
     return str(texts.LANGUAGE() or "en")[:2].lower()
 
 
+def _preset_label(preset: dict) -> str:
+    """The preset's own name in the language, or the built-in one's translation."""
+    return preset.get("names", {}).get(_lang()) or tr(preset["name"])
+
+
 class ColourButton(QToolButton):
     """A swatch of the colour; a click opens the colour dialog."""
 
@@ -191,7 +196,8 @@ class PlantPanel(QScrollArea):
         card = Card(tr("Presets"), key="presets", icon="plant", kind="column")
         self.presets_card = card
         for p in presets.builtin():
-            b = _button(presets.label(p, _lang()), "plant", presets.label(p, _lang()), checkable=True)   # (its tip says all of a long name)
+            label = _preset_label(p)
+            b = _button(label, "plant", label, checkable=True)   # (its tip says all of a long name)
             b.clicked.connect(lambda _c=False, pid=p["id"]: self.apply_preset(pid))
             card.body_layout.addWidget(b)
             self.preset_buttons[p["id"]] = b
@@ -273,7 +279,6 @@ class PlantPanel(QScrollArea):
         lay.addWidget(self.plant_button)
         self.message = QLabel("")
         self.message.setWordWrap(True)
-        self.message.setStyleSheet("color: palette(mid);")
         lay.addWidget(self.message)
 
     # -- values -----------------------------------------------------------------------------
@@ -420,7 +425,8 @@ class PlantPanel(QScrollArea):
             "<b>Plant Studio</b> makes light garden plants: a shrub from a few settings and a triangle budget. "
             "Pick a preset, change what you want and press <b>Plant</b>. A plant is a component: copy it and the copies "
             "share one mesh. Its colours are materials with a name (…- leaves, …- stems, …- flowers): edit them in the "
-            "materials window and every copy changes. <b>Expert mode</b> shows every setting."))
+            "materials window and every copy changes. <b>Expert mode</b> shows every setting.") + "<br><br>" + tr(
+            "The plants are schematic: they suggest a garden at a low cost and do not aim to look true to life."))
 
     # -- state kept between sessions ---------------------------------------------------------
     def _load_state(self) -> None:
@@ -449,7 +455,7 @@ class PlantPanel(QScrollArea):
     def _name(self) -> str:
         pid = self.current_preset_id()
         if pid:
-            return presets.label(presets.get(pid), _lang())
+            return _preset_label(presets.get(pid))
         return tr({"climber": "Climber", "cactus": "Cactus", "tree": "Tree"}.get(self.mode, "Plant"))
 
     # -- the tool: the click says where ---------------------------------------------------------

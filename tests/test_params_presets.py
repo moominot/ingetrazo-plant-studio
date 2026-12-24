@@ -83,3 +83,38 @@ def test_randomize_does_not_invent_flowers_and_keeps_colours_valid():
         out = params.randomize(base, random.Random(seed), 0.6)
         assert out["flowers.count"] == 0
         assert all(0.0 <= c <= 1.0 for c in out["leaves.colour"])
+
+
+LANGUAGES = "ar bg de fr id it ja ko lo pl pt-BR ru th tr uk vi zh-CN zh-TW".split()
+
+
+def words():
+    """Every text the interface may ask for: the literals inside tr(...) and the settings."""
+    import ast
+    from pathlib import Path
+    from plant_studio import texts
+    out = set(params.GROUPS.values())
+    for path in Path(texts.__file__).parent.glob("*.py"):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "tr" and isinstance(node.args[0], ast.Constant):
+                out.add(node.args[0].value)
+    for p in params.PARAMS:
+        out |= {p.label, p.hint}
+    return out - {"", "Plant Studio", "Plant Studio…"}
+
+
+@pytest.mark.parametrize("lang", LANGUAGES)
+def test_every_text_and_preset_is_translated(lang, monkeypatch):
+    import re
+    from plant_studio import texts
+    monkeypatch.setattr(texts, "LANGUAGE", lambda: lang)
+    table = texts._catalogue(lang.lower())
+    names = {p["name"] for p in presets.builtin()}
+    assert not (words() | names) - set(table)
+    for text in words():
+        assert sorted(re.findall(r"{\w+}", text)) == sorted(re.findall(r"{\w+}", texts.tr(text))), text
+
+
+def test_every_text_is_in_catalan_and_spanish():
+    from plant_studio import texts
+    assert not words() - set(texts._TABLE)

@@ -3,8 +3,9 @@
 
 The outline lives in a frame of the surface: ``u`` along it, ``v`` up it (on a wall) and the normal out of it. Thin
 vines grow up from the bottom of the outline, branching, and stay inside it; leaves sit along the vines and fill the
-gaps; flowers, if asked, are scattered in small groups. The cost is bounded by ``budget.triangles``: vines and flowers
-first, leaves fill the rest. Same settings, same outline and same variant give the same plant.
+gaps; flowers, if asked, are scattered in small groups. The cost is bounded by ``budget.triangles``: vines take at most
+a third, and when an outline is too large for all the leaves and flowers asked for, both are thinned in the same
+proportion, evenly over the whole outline. Same settings, same outline and same variant give the same plant.
 
 The result is a component whose matrix is the surface frame, so the geometry is built flat in its own (u, v) plane.
 """
@@ -157,8 +158,59 @@ def build(outline, frame, values: dict | None = None, name: str = "Climber", mat
                 grow(nx, ny, heading + rnd.choice((-1, 1)) * rnd.uniform(0.7, 1.1), depth + 1)
             x, y, length = nx, ny, length + STEP
 
+    def strand(x, y, heading, limit):
+        """One vine without branches, of at most ``limit`` segments: [(a, b, heading)]."""
+        out = []
+        while len(out) < limit:
+            heading += rnd.gauss(0, 0.45) + (math.pi / 2 - heading) * 0.25
+            nx, ny = x + STEP * math.cos(heading), y + STEP * math.sin(heading)
+            if not contains(outline, nx, ny):
+                heading = math.pi / 2 + rnd.uniform(-0.6, 0.6)
+                nx, ny = x + STEP * math.cos(heading), y + STEP * math.sin(heading)
+                if not contains(outline, nx, ny):
+                    break
+            out.append(((x, y), (nx, ny), heading))
+            x, y = nx, ny
+        return out
+
+    def grow_evenly():
+        """The vines of an outline too large for the budget: every main vine first (if not even those fit, some of
+        them, evenly spaced), then branches from random points of the whole plant until the budget is spent."""
+        longest = int(MAX_VINE / STEP)
+        starts = start_points()
+        if len(starts) > vine_budget:
+            starts = [starts[int((k + 0.5) * len(starts) / vine_budget)] for k in range(vine_budget)]
+        mains = [strand(x, y, math.pi / 2 + rnd.uniform(-0.3, 0.3), longest) for x, y in starts]
+        mains = [m for m in mains if m]
+        keep = len(mains)
+        while keep > 1:
+            chosen = [mains[int((k + 0.5) * len(mains) / keep)] for k in range(keep)]
+            if sum(map(len, chosen)) <= vine_budget:
+                break
+            keep -= 1
+        else:
+            chosen = [m[:vine_budget] for m in mains[len(mains) // 2:][:1]]
+        grown = [[(seg, 0) for seg in m] for m in chosen]    # each main vine with its branches
+        used, order = sum(map(len, grown)), [rnd.random() * 0.1 for _ in grown]
+        for _ in range(vine_budget * 4):                     # a branch may find no room: never try for ever
+            room = vine_budget - used
+            if room <= 0 or not grown:
+                break
+            k = min(range(len(grown)), key=order.__getitem__)         # the vine that has branched least for its length
+            (_a, b, heading), depth = grown[k][rnd.randrange(len(grown[k]))]
+            branch = []
+            if depth < 2:
+                turn = rnd.choice((-1, 1)) * rnd.uniform(0.7, 1.1)
+                branch = strand(*b, heading + turn, min(room, longest))
+                grown[k] += [(seg, depth + 1) for seg in branch]
+            used += len(branch)
+            order[k] += (len(branch) or 1) / len(chosen[k])
+        return [(a, b) for vine in grown for (a, b, _h), _d in vine]
+
     for x, y in start_points():
         grow(x, y, math.pi / 2 + rnd.uniform(-0.3, 0.3), 0)
+    if len(segments) >= vine_budget:                          # spent before reaching the far side: share it out
+        segments = grow_evenly()
 
     stem_attrs = paint("stems", stem_col)
     for (ax, ay), (bx, by) in segments:
@@ -174,9 +226,12 @@ def build(outline, frame, values: dict | None = None, name: str = "Climber", mat
             add([ring0[k], ring0[k2], ring1[k2]], stem_attrs, ref, hide=True)
             add([ring0[k], ring1[k2], ring1[k]], stem_attrs, ref, hide=True)
 
-    # -- leaves: along the vines and filling the gaps
-    leaf_budget = (budget - len(segments) * 6 - n_flowers * 10) // 2
-    n_leaves = max(0, min(int(v["cover.density"] * A), leaf_budget))
+    # -- leaves: along the vines and filling the gaps. Too many leaves and flowers for the budget: fewer of both
+    n_leaves = int(v["cover.density"] * A)
+    room, wanted = max(0, budget - len(segments) * 6), n_leaves * 2 + n_flowers * 10
+    if wanted > room:
+        n_flowers = n_flowers * room // wanted
+        n_leaves = min(n_leaves, (room - n_flowers * 10) // 2)
 
     def leaf(px, py):
         theta = rnd.uniform(0, 2 * math.pi)

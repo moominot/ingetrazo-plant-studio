@@ -157,3 +157,38 @@ def test_tree_presets_build_within_budget_and_size(preset):
     assert max(p.z() for p in pts) < v["shape.height"] * 1.2 + 0.2
     assert max(math.hypot(p.x(), p.y()) for p in pts) < v["shape.radius"] * 1.5 + 0.5
     assert g.xform is not None
+
+
+WIDE = [(0, 0), (0, 2.64), (1.4, 2.74), (2.4, 1.94), (4.0, 2.34), (5.2, 1.24), (7.0, 1.44), (7.3, 0)]       # 14.3 m²
+
+
+def by_role(group):
+    """The triangles of each role ("stems", "leaves", "flowers") as the x of their centres."""
+    out = {"stems": [], "leaves": [], "flowers": []}
+    for f in group.mesh.faces:
+        role = next(r for r in out if f" - {r}" in f.attrs["mat"])
+        out[role].append(sum(p.x() for p in f.vertices) / 3)
+    return out
+
+
+@pytest.mark.parametrize("outline", [WIDE, [(0, 0), (12, 0), (12, 4), (0, 4)]], ids=["silhouette", "wall"])
+@pytest.mark.parametrize("preset", of_kind(1), ids=lambda p: p["id"])
+def test_a_climber_on_a_large_wall_is_even_leafy_and_in_the_budget(preset, outline):
+    from PySide6.QtGui import QVector3D as V
+    v, width = preset["values"], max(x for x, _y in outline)
+    u, vv, n = climber.frame_for(V(0, -1, 0))
+    g = climber.build(outline, (V(0, 0, 0), u, vv, n), v, materials={})
+    assert engine.triangles(g) <= v["budget.triangles"]
+    parts = by_role(g)
+    # each half has the leaves and vines its share of the area calls for
+    for role in ("leaves", "stems"):
+        xs = parts[role]
+        assert xs, role
+        inside = [(i + 0.5) * width / 200 for i in range(200) for j in range(60)
+                  if climber.contains(outline, (i + 0.5) * width / 200, (j + 0.5) * 4 / 60)]
+        share = sum(x > width / 2 for x in inside) / len(inside)
+        got = sum(x > width / 2 for x in xs) / len(xs)
+        assert share * 0.7 < got < share * 1.3 + 0.05, (role, got, share)
+    if v.get("cover.flowers"):
+        wanted = v["cover.flowers"] / v["cover.density"]
+        assert len(parts["flowers"]) / 10 / (len(parts["leaves"]) / 2) == pytest.approx(wanted, rel=0.05)
